@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+    <section class="pb-11 pt-7 bg-600">
+
+    <div class="container">
+        <div class="row">
+        <div class="col-12">
+            <h6 class="font-sans-serif text-primary fw-bold">A propos</h6>
+            <h1 class="mb-6">Projet réalisé dans le cadre du cours <br />Machine Learning & IOT</h1>
+        </div>
+        </div>
+    </div>
+    <!-- end of .container-->
+
+    </section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+    <section style="margin-top:-21.5rem">
+
+        <div class="container">
+          <div class="row">
+            <div class="col-md-8"><img class="w-100" src="{% static 'img/projet.png' %}" alt="..." />
+              <h1 class="my-4">Description</h1>
+              <p>The online Master of Computer and Information Technology degree (MCIT Online) is an online masters degree in Computer Science tailored for non-Computer Science majors. Offered by the University of Pennsylvania, this new program brings the long-running, established on-campus MCIT degree online. The MCIT Online program empowers students without computer science backgrounds to succeed in computing and technology fields. MCIT Online students come from diverse academic backgrounds ranging from business and history to chemistry and medicine.</p>
+              <p>Computer science might not be in your past, but it will be in your future. Technology has an immense impact on our lives, and is creating fields and positions that didn’t exist five years ago. Equipped with a competitive computer science degree, MCIT Online graduates will be uniquely positioned to fill roles in finance, healthcare, education, and government, as well as in the core software development industry. Exposure to real-world projects throughout the program will prepare students to utilize skills that positively impact society.</p>
+              <h1>Les fonctionnalités réalisées</h1>
+              <ul class="list-unstyled">
+                <li class="mb-3"> <i class="fas fa-check text-info me-2"></i><strong>Fonctionnalité 1 </strong>&nbsp; Description des fonctionnalités ...</li>
+                <li class="mb-3"> <i class="fas fa-check text-info me-2"></i><strong>Fonctionnalité 2 </strong>&nbsp; Description des fonctionnalités ...</li>
+                <li class="mb-3"> <i class="fas fa-check text-info me-2"></i><strong>Fonctionnalité 3 </strong>&nbsp; Description des fonctionnalités ...</li>
+                <li class="mb-3"> <i class="fas fa-check text-info me-2"></i><strong>Fonctionnalité 4 </strong>&nbsp; Description des fonctionnalités ...</li>
+              </ul>
+            </div>
+            <div class="col-md-4">
+              <div class="card">
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item"><strong>Année </strong>: 2022/2023</li>
+                  <li class="list-group-item"><strong>Participant 1 </strong>: Khadim DIAKHATE</li>
+                  <li class="list-group-item"><strong>Participant 2 </strong>: Pape Madaour SECK</li>
+                  <li class="list-group-item"><strong>Professeurs </strong>: Prof 1 - Prof 2</li>
+                  <li class="list-group-item"><strong>Cours </strong>: Machine Learning - IOT</li>
+                  <li class="list-group-item text-center"><img src="{% static 'img/gallery/searching.png' %}" width="78" alt="..." />
+                    <p class="text-muted mb-0 mt-4">Contactez le service </p><a class="text-info" href="#!">Support</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+    </section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+
+
+{% endblock content %}
+
+
+

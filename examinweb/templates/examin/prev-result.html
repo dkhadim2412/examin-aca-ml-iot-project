@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-12 col-xl-11 h-100">
+                <div class="card text-black p-5" style="border-radius: 25px;">
+                    <div class="card-body p-md-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <h4>Resutats</h4>
+                                <table class="table table-hover table-responsive my-4">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">N</th>
+                                            <th scope="col">Prénom</th>
+                                            <th scope="col">Nom</th>
+                                            <th scope="col">Note</th>
+                                            <th scope="col">Date</th>
+                                            <th scope="col">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for c in candidats %}
+                                        <tr>
+                                            <th scope="row">{{ forloop.counter }}</th>
+                                            <td>{{c.first_name}}</td>
+                                            <td>{{c.last_name}}</td>
+                                            <td>{{c.score}}</td>
+                                            <td>{{c.date}}</td>
+                                            <td>
+                                                <a href="{% url 'details_tracks' c.id %}" class="btn btn-sm btn-primary">
+                                                    <i class="fa fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                        {% empty %}
+
+                                        <p class="p-2">Aucun candidat n'a passé l'examen pour le moment !</p>
+
+                                        {% endfor %}
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-primary">
+                                    <div class="card-body">
+                                        <h5 class="my-2 text-center">Informations</h5>
+                                        <p class="p-2">
+                                            Vous verrez tout ce qui s'est passé lors du déroulement de l'examen pour chaque candidat.
+                                        </p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">
+                                                Son lié à l'examen détecté
+                                            </li>
+                                            <li class="list-group-item">
+                                                Personne inconnue détecté
+                                            </li>
+                                            <li class="list-group-item">
+                                                Déplacement du candidat
+                                            </li>
+                                            <li class="list-group-item">
+                                                Appareils détectés
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock content %}

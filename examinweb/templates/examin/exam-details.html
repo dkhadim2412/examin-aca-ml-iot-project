@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong> {{request.user.organisateur.name }} !</strong> {{message}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+            {% endfor %}
+        {% endif %}
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-12 col-xl-11 h-100">
+                <div class="card text-black p-5" style="border-radius: 25px;">
+                    <div class="card-body p-md-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <h4>{{exam.title}}</h4>
+                                <table class="table table-hover table-responsive my-4">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">N</th>
+                                            <th scope="col">Question</th>
+                                            <th scope="col">Réponse 1</th>
+                                            <th scope="col">Réponse 2</th>
+                                            <th scope="col">Réponse 3</th>
+                                            <th scope="col">Réponse 4</th>
+                                            <th scope="col">Points</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for q in questions %}
+                                        <tr>
+                                            <th scope="row">{{ forloop.counter }}</th>
+                                            <td>{{q.questionContent | truncatechars:10}}</td>
+                                            <td>{{q.option1  | truncatechars:10}}</td>
+                                            <td>{{q.option2  | truncatechars:10}}</td>
+                                            <td>{{q.option3  | truncatechars:10}}</td>
+                                            <td>{{q.option4  | truncatechars:10}}</td>
+                                            <td>{{q.marks}}</td>
+                                        </tr>
+
+                                        {% endfor %}
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="my-2 text-center">Actions</h5>
+                                <ul class="list-group">
+                                    <li class="list-group-item">
+                                        <a href="{% url 'publish_exam' exam.id %}" class="btn btn-lg btn-primary"><i class="fa fa-check-circle"></i> Publier l'examen</a>
+                                    </li>
+                                    <li class="list-group-item">
+
+                                        <button type="button" class="btn btn-lg btn-secondary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                            <i class="fa fa-user"></i> Ajouter un candidat
+                                        </button>
+
+                                        <!-- Add candidat -->
+                                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel">Ajout d'un candidat</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <h5>{{exam.title}}</h5>
+                                                    <form method="POST" action="{% url 'add_candidat' exam.id %}">
+                                                        {% csrf_token %}
+                                                        <input type="email" name="email" class="form-control my-4 p-3" placeholder="Ajouter des candidats pour l'examen" />
+                                                        <div class="text-center">
+                                                             <button class="btn btn-sm btn-primary" type="submit">Ajouter</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </li>
+                                    <li class="list-group-item">
+                                        <a href="{% url 'add_question' exam.id %}" class="btn btn-lg btn-info"><i class="fa fa-plus"></i> Ajouter une question</a>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <a href="{% url 'exam_candidats' exam.id %}" class="btn btn-lg btn-info"><i class="fa fa-plus"></i> Voir les resultats</a>
+                                    </li>
+                                    <li class="list-group-item">
+                                        <a href="{% url 'delete_exam' exam.id %}" class="btn btn-lg btn-danger"><i class="fa fa-trash"></i> Supprimer l'examen</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock content %}

@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <!-- ===============================================-->
+        <!--    Document Title -->
+        <!-- ===============================================-->
+        <title>EXAM'IN ACADEMY | 2023 &amp; USPN </title>
+
+        <!-- ===============================================-->
+        <!--    Favicons-->
+        <!-- ===============================================-->
+        <link rel="apple-touch-icon"        sizes="180x180"       href="{% static 'img/favicons/apple-touch-icon.png' %}">
+        <link rel="icon" type="image/png"   sizes="32x32"         href="{% static 'img/favicons/favicon-32x32.png' %}">
+        <link rel="icon" type="image/png"   sizes="16x16"         href="{% static 'img/favicons/favicon-16x16.png' %}">
+        <link rel="shortcut icon"           type="image/x-icon"   href="{% static 'img/favicons/favicon.ico' %}">
+        <link rel="manifest" href="{% static 'img/favicons/manifest.json' %}" >
+        <meta name="msapplication-TileImage" content="assets/img/favicons/mstile-150x150.png" >
+        <meta name="theme-color" content="#ffffff" >
+
+
+        <!-- ===============================================-->
+        <!--    Stylesheets-->
+        <!-- ===============================================-->
+        <link href="{% static 'css/theme.css' %} " rel="stylesheet" />
+        <link href="{% static 'audio.css' %} " rel="stylesheet" />
+    </head>
+<body>
+
+     <!-- ===============================================-->
+    <!--    Main Content-->
+    <!-- ===============================================-->
+    <main class="main" id="top">
+
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section class="bg-primary py-2 d-none d-sm-block">
+
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-auto d-none d-lg-block">
+              <p class="my-2 fs--1"><i class="fas fa-map-marker-alt me-3"></i><span> Université Sorbonne Paris Nord</span></p>
+            </div>
+            <div class="col-auto ms-md-auto order-md-2 d-none d-sm-block">
+              <ul class="list-unstyled list-inline my-2">
+                <li class="list-inline-item"><a class="text-decoration-none" href="#!"><i class="fab fa-facebook-f text-900"></i></a></li>
+                <li class="list-inline-item"><a class="text-decoration-none" href="#!"><i class="fab fa-pinterest text-900"></i></a></li>
+                <li class="list-inline-item"><a class="text-decoration-none" href="#!"><i class="fab fa-twitter text-900"></i></a></li>
+                <li class="list-inline-item"><a class="text-decoration-none" href="#!"><i class="fab fa-instagram text-900"> </i></a></li>
+              </ul>
+            </div>
+            <div class="col-auto">
+              <p class="my-2 fs--1"><i class="fas fa-envelope me-3"></i><a class="text-900" href="mailto:exam_in@academy.com">exam_in@academy.com</a></p>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+      </section>
+      <!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+      <nav class="navbar navbar-expand-lg navbar-light sticky-top py-3 d-block" data-navbar-on-scroll="data-navbar-on-scroll">
+        <div class="container"><a class="navbar-brand" href="{% url 'home' %}"><img src="{% static 'img/gallery/logo-n2.png' %}" height="45" alt="logo" /></a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"> </span></button>
+          <div class="collapse navbar-collapse border-top border-lg-0 mt-4 mt-lg-0" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto pt-2 pt-lg-0 font-base">
+              <li class="nav-item px-2">
+                {% if request.user.is_authenticated %}
+                  {% if request.user.candidat %}
+                    <a class="nav-link active" aria-current="page" href="{% url 'home_candidat' %}" >Accueil</a>
+                  {% elif request.user.organisateur %}
+                    <a class="nav-link active" aria-current="page" href="{% url 'home_organisateur' %}" >Accueil</a>
+                  {% endif %}
+                {% else %}
+                  <a class="nav-link active" aria-current="page" href="{% url 'home' %}" >Accueil</a>
+                {% endif %}
+              </li>
+              <li class="nav-item px-2"><a class="nav-link"        aria-current="page" href="{% url 'about' %}" >A propos</a></li>
+              <li class="nav-item px-2"><a class="nav-link"        aria-current="page" href="{% url 'tutoriel' %}" >Comment ça marche ?</a></li>
+              {% if request.user.is_authenticated %}
+                {% if request.user.candidat %}
+                  <li class="nav-item px-2"><a class="nav-link btn btn-primary" aria-current="page"> <i class="fab fa-slideshare"></i> Candidat </a></li>
+                {% elif request.user.organisateur %}
+                  <li class="nav-item px-2"><a class="nav-link btn btn-secondary text-white" aria-current="page"> <i class="fa fa-window-restore"></i> Organisme</a></li>
+                {% endif %}
+              {% else %}
+                <li class="nav-item px-2"><a class="nav-link"      aria-current="page" href="{% url 'signin' %}" >Connexion</a></li>
+              {% endif %}
+            </ul>
+            {% if request.user.is_authenticated %}
+              {% if request.user.candidat %}
+                <div class="dropdown">
+                  <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownCandidat" data-bs-toggle="dropdown" aria-expanded="false">
+                    {{request.user}}
+                  </button>
+                  <ul class="dropdown-menu" aria-labelledby="dropdownCandidat">
+                    <li><a class="dropdown-item">{{request.user.first_name}} {{request.user.last_name}}</a></li>
+                    <hr />
+                    <li><a class="dropdown-item" href="{% url 'profile' %}">Profil</a></li>
+                    <li><a class="dropdown-item" href="{% url 'deconnexion' %}">Déconnexion</a></li>
+                  </ul>
+                </div>
+              {% elif request.user.organisateur %}
+                <div class="dropdown">
+                  <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownOrganisateur" data-bs-toggle="dropdown" aria-expanded="false">
+                    {{request.user.organisateur.name | truncatechars:25}}
+                  </button>
+                  <ul class="dropdown-menu" aria-labelledby="dropdownOrganisateur">
+                    <li><a class="dropdown-item">{{request.user.organisateur.name}}</a></li>
+                    <hr />
+                    <li><a class="dropdown-item" href="#">Espace reservée</a></li>
+                    <li><a class="dropdown-item" href="{% url 'deconnexion' %}">Déconnexion</a></li>
+                  </ul>
+                </div>
+              {% endif %}
+            {% else %}
+              <a class="btn btn-primary order-1 order-lg-0" href="{% url 'signup' %}" >Inscription</a>
+            {% endif %}
+            <form class="d-flex my-3 d-block d-lg-none">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+              <button class="btn btn-outline-primary" type="submit">Search</button>
+            </form>
+            <div class="dropdown d-none d-lg-block">
+              <button class="btn btn-outline-light ms-2" id="dropdownMenuButton1" type="submit" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-search text-800"></i></button>
+              <ul class="dropdown-menu dropdown-menu-lg-end" aria-labelledby="dropdownMenuButton1" style="top:55px">
+                <form>
+                  <input class="form-control" type="search" placeholder="Search" aria-label="Search" />
+                </form>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+
+      {% block content %}
+      
+      
+      {% endblock content %}
+
+      <!-- ============================================-->
+      <!-- <section> begin ============================-->
+      <section class="bg-secondary">
+
+        <div class="container">
+          <div class="row">
+            <div class="col-12 col-sm-12 col-lg-6 mb-4 order-0 order-sm-0"><a class="text-decoration-none" href="#"><img src="{% static 'img/gallery/footer-logo.png' %}" height="51" alt="" /></a>
+              <p class="text-light my-4"> <i class="fas fa-map-marker-alt me-3"></i><span class="text-light">Université Sorbonne Paris Nord  &nbsp;</span><a class="text-light" href="tel:0-000-000-000">0-000-000-000</a><br />Villateneuse, 94110</p>
+              <p class="text-light"> <i class="fas fa-envelope me-3"> </i><a class="text-light" href="mailto:exam_in@academy.com">exam_in@academy.com</a></p>
+              <p class="text-light"> <i class="fas fa-phone-alt me-3"></i><a class="text-light" href="tel:0-000-000-000"> 0-000-000-000 (Support)</a></p>
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2 mb-3 order-2 order-sm-1">
+              <h5 class="lh-lg fw-bold mb-4 text-light font-sans-serif">Fonctionnalités</h5>
+              <ul class="list-unstyled mb-md-4 mb-lg-0">
+                <li class="lh-lg"><a class="text-200" href="#!">Passez un examen</a></li>
+                <li class="lh-lg"><a class="text-200" href="#!">Organiser des examens</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2 mb-3 order-3 order-sm-2">
+              <h5 class="lh-lg fw-bold text-light mb-4 font-sans-serif">Informations</h5>
+              <ul class="list-unstyled mb-md-4 mb-lg-0">
+                <li class="lh-lg"><a class="text-200" href="{% url 'about' %}">A propos</a></li>
+                <li class="lh-lg"><a class="text-200" href="{% url 'tutoriel' %}">Tutoriel</a></li>
+              </ul>
+            </div>
+            <div class="col-6 col-sm-4 col-lg-2 mb-3 order-3 order-sm-2">
+              <h5 class="lh-lg fw-bold text-light mb-4 font-sans-serif"> Plus d'informations</h5>
+              <ul class="list-unstyled mb-md-4 mb-lg-0">
+                <li class="lh-lg"><a class="text-200" href="#!">Projet 2023</a></li>
+                <li class="lh-lg"><a class="text-200" href="#!">ML et IOT</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+      </section>
+      <!-- <section> close ============================-->
+      <!-- ============================================-->
+
+
+      <section class="py-0" style="margin-top: -5.8rem;">
+        <div class="container bg-primary">
+          <div class="row justify-content-md-between justify-content-evenly py-4">
+            <div class="col-12 col-sm-8 col-md-6 col-lg-auto text-center text-md-start">
+              <p class="fs--1 my-2 fw-bold">All rights Reserved &copy; USPN, 2023</p>
+            </div>
+            <div class="col-12 col-sm-8 col-md-6">
+              <p class="fs--1 my-2 text-center text-md-end"> Made with&nbsp;
+                <svg class="bi bi-suit-heart-fill" xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="#EB6453" viewBox="0 0 16 16">
+                  <path d="M4 1c2.21 0 4 1.755 4 3.92C8 2.755 9.79 1 12 1s4 1.755 4 3.92c0 3.263-3.234 4.414-7.608 9.608a.513.513 0 0 1-.784 0C3.234 9.334 0 8.183 0 4.92 0 2.755 1.79 1 4 1z"></path>
+                </svg>&nbsp;by&nbsp;<a class="fw-bold text-900" href="https://themewagon.com/" target="_blank">ThemeWagon </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- ===============================================-->
+    <!--    End of Main Content-->
+    <!-- ===============================================-->
+    
+
+    <!-- ===============================================-->
+    <!--    JavaScripts-->
+    <!-- ===============================================-->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{% static 'vendors/@popperjs/popper.min.js' %}"></script>
+    <script src="{% static 'vendors/bootstrap/bootstrap.min.js' %}"></script>
+    <script src="{% static 'vendors/is/is.min.js' %}"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
+    <script src="{% static 'vendors/fontawesome/all.min.js' %}"></script>
+    <script src="{% static 'js/theme.js' %}"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Rubik:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+</body>
+</html>

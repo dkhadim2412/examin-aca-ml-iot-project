@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="pt-6 bg-600" id="home">
+    <div class="container">
+        <div class="row align-items-center">
+        <div class="col-md-5 col-lg-6 order-0 order-md-1 text-end"><img class="pt-7 pt-md-0 w-100" src="{% static 'img/gallery/hero-header.png' %}" width="470" alt="hero-header" /></div>
+        <div class="col-md-7 col-lg-6 text-md-start text-center py-6">
+            <h4 class="fw-bold font-sans-serif">Bienvenue sur EXAM'IN ACADEMY</h4>
+            <h1 class="fs-6 fs-xl-7 mb-5">Surveillez vos examens en toute simplicité ici.</h1><a class="btn btn-primary me-2" href="{% url 'home_candidat' %}" role="button">Passer un examen</a><a class="btn btn-outline-secondary" href="{% url 'about' %}" role="button">A propos</a>
+        </div>
+        </div>
+    </div>
+</section> 
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+    <section class="py-0" style="margin-top:-5.8rem">
+
+        <div class="container">
+          <div class="row">
+            <div class="card card-span bg-secondary">
+              <div class="card-body">
+                <div class="row flex-center gx-0">
+                  <div class="col-lg-4 col-xl-2 text-center text-xl-start"><img src="{% static 'img/gallery/funfacts.png' %}" width="170" alt="..." /></div>
+                  <div class="col-lg-8 col-xl-4">
+                    <h1 class="text-light fs-lg-4 fs-xl-5">Chacun pour soi | <span class="text-primary"> Note bien méritée </span> pour tous!</h1>
+                  </div>
+                  <div class="col-lg-12 col-xl-6">
+                    <h1 class="display-1 text-light text-center text-xl-end">01 : 03 : 45 : 21</h1>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+    </section>
+<!-- <section> close ============================-->
+<!-- ============================================--> 
+
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+    <section class="pt-2">
+
+        <div class="container">
+          <div class="row h-100 align-items-center">
+            <div class="col-md-12 col-lg-6 h-100">
+              <div class="card card-span text-white h-100"><img class="w-100" src="{% static 'img/gallery/student-feedback.png' %}" alt="..." />
+                <div class="card-body px-xl-5 px-md-3 pt-0">
+                  <div class="d-flex flex-column align-items-center bg-200" style="margin-top:-2.4rem;">
+                    <h5 class="mt-3 mb-0">Vomo Kelly</h5>
+                    <p class="text-muted">M2 EID2</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 col-lg-6 h-100">
+              <h1 class="my-4">Etudiant en Master 2<br /><span class="text-primary">Temoignages</span></h1>
+              <p>Je suis impressionné par la plateforme de surveillance d'examen en ligne. Elle m'a offert un environnement sécurisé pour passer mon examen à distance sans soucis.</p>
+              <div class="mt-6">
+                <h5 class="font-sans-serif fw-bold mb-3">Comment jugez-vous la plateforme pour l'ensemble des examens ?</h5>
+                <div class="card card-span bg-600">
+                  <div class="card-body">
+                    <div class="row flex-center gx-0">
+                      <div class="col-lg-4 col-xl-3 text-center text-xl-start"><img src="{% static 'img/gallery/art-design.png' %}" width="120" alt="courses" /></div>
+                      <div class="col-lg-8 col-xl-9">
+                        <h5 class="font-sans-serif fw-bold">Plateforme moderne avec des outils IA fiables</h5>
+                        <p class="text-muted fs--1">Une note bien méritée pour tout le monde</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+    </section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+
+    <section>
+        <div class="bg-holder" style="background-image:url(./../static/img/gallery/funfacts-2-bg.png);background-position:center;background-size:cover;">
+        </div>
+        <!--/.bg-holder-->
+
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-6 col-lg-3 text-center mb-5"><img src="{% static 'img/gallery/published.png' %}" height="100" alt="..." />
+              <h1 class="my-2">7</h1>
+              <p class="text-info fw-bold">ORGANISATEURS</p>
+            </div>
+            <div class="col-sm-6 col-lg-3 text-center mb-5"><img src="{% static 'img/gallery/instructors.png' %}" height="100" alt="..." />
+              <h1 class="my-2">12</h1>
+              <p class="text-info fw-bold">CANDIDATS</p>
+            </div>
+            <div class="col-sm-6 col-lg-3 text-center mb-5"><img src="{% static 'img/gallery/learners.png' %}" height="100" alt="..." />
+              <h1 class="my-2">5</h1>
+              <p class="text-info fw-bold">NOTES POSITIVES</p>
+            </div>
+            <div class="col-sm-6 col-lg-3 text-center mb-5"><img src="{% static 'img/gallery/awards.png' %}" height="100" alt="..." />
+              <h1 class="my-2">10</h1>
+              <p class="text-info fw-bold">EXAMENS</p>
+            </div>
+          </div>
+        </div>
+    </section>
+
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+      <section>
+
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 col-lg-4 mb-5"><img src="{% static 'img/gallery/cta.png' %}" width="280" alt="cta" /></div>
+            <div class="col-md-6 col-lg-5">
+              <h5 class="text-primary font-sans-serif fw-bold">Newsletter</h5>
+              <h1 class="mb-5">Vous recevrez toutes les informations liées aux <br />fonctionnalités récentes.</h1>
+              <form class="row g-0 align-items-center">
+                <div class="col">
+                  <div class="input-group-icon">
+                    <input class="form-control form-little-squirrel-control" type="email" placeholder="Enter email " aria-label="email" /><i class="fas fa-envelope input-box-icon"></i>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <button class="btn btn-primary rounded-0" type="submit">Inscrivez maintenant</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- end of .container-->
+
+      </section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+
+
+
+{% endblock content %}
+
+

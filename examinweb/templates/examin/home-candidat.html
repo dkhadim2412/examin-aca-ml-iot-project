@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong> {{request.user}} !</strong> {{message}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+            {% endfor %}
+        {% endif %}
+        <div class="row d-flex justify-content-center">
+            <div class="col-lg-12 col-xl-11 h-100">
+                <div class="card text-black p-5" style="border-radius: 25px;">
+                    <div class="card-body p-md-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <h4 class="my-3">Examens à faire</h4>
+                                <div class="row">
+                                    {% for e in exams %}
+
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100">
+                                            <img class="card-img-top w-100" src="{% static 'img/gallery/user-research.png' %}"
+                                                alt="courses" />
+                                            <div class="card-body">
+                                                <h5 class="font-sans-serif fw-bold fs-md-0 fs-lg-1">{{e.title}}</h5>
+                                                <div class="">
+                                                    <a class="text-muted fs--1 stretched-link text-decoration-none" href="#!" data-bs-toggle="modal" data-bs-target="#exam{{e.id}}">{{e.organisateur.name}}</a>
+                                                    <img class="img-fluid rounded-circle float-end" width="40px" height="40px" src="{{e.organisateur.logo.url}}" alt="" />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Exam Preview -->
+
+                                        <div class="modal fade" id="exam{{e.id}}" tabindex="-1" aria-labelledby="exam{{e.id}}Label" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="exampleModalLabel">{{e.title}}</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <h5 class="mb-3">Description de l'examen</h5>
+                                                    <p class="my-2 border p-2">{{e.description}}</p>
+                                                    <ul class="list-group">
+                                                        <li class="list-group-item">Nombre de questions: <span class="fw-bold">{{e.questionNumber}}</span></li>
+                                                        <li class="list-group-item">Noté sur : <span class="fw-bold">{{e.totalMarks}}</span></li>
+                                                        <li class="list-group-item">Durée par question : <span class="fw-bold">{{e.timeLimitMin}} secondes</span></li>
+                                                        <li class="list-group-item">Date de création : <span class="fw-bold">{{e.created}}</span></li>
+                                                        <hr />
+                                                        <li class="list-group-item">
+                                                            <div class="text-center">
+                                                                <img class="img-fluid rounded-circle p-1" src="{{e.organisateur.logo.url}}" width="125px" height="125px" />
+                                                            </div>
+                                                        </li>
+                                                        <li class="list-group-item">Organisateur : <span class="fw-bold">{{e.organisateur.name}}</span></li>
+                                                    </ul>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                                                    <a href="{% url 'examing' e.id %}" class="btn btn-primary">Commencer</a>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    {% empty %}
+
+                                    <div class="container my-auto">
+                                        <div class="card">
+                                            <div class="card-body">
+                                                <h5 class="text-success" style="justify-content:center;display: flex; align-items: center;">Aucun examen mis en ligne pour vous !</h5>
+                                            </div>
+                                        </div>
+                                    </div> 
+
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="my-2 text-center">Informations</h5>
+                                <div class="row">
+                                    <div class="col-6">
+                                        <div class="card p-2 bg-info">
+                                            <div class="card-body">
+                                                <p>Sur EXAM'IN ACADEMY, vous pouvez passer votre examen facilement avec un environnement bien surveillé. Vous aurez besoin de 2 smartphones avec l'application bien installé. A noter que vous verrez à côté l'ensemble des cas considérés comme situation de triche.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="card p-2 bg-warning">
+                                            <div class="card-body">
+                                                <small class="text-center my-2">Attention ! Ces situations seront considérés comme tentatives de triche.</small>
+                                                <ul class="list-group mt-2">
+                                                    <li class="list-group-item">Changement de fênetre</li>
+                                                    <li class="list-group-item">Detection de personnes</li>
+                                                    <li class="list-group-item">Detection de sons liés à l'examen</li>
+                                                    <li class="list-group-item">Déplacement ou mouvement des bras</li>
+                                                    <li class="list-group-item">Detection d'appareils</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock content %}

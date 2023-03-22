@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong>Cher {{request.user}} !</strong> {{message}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+            {% endfor %}
+        {% endif %}
+        <div class="row d-flex justify-content-center">
+            <div class="col-12 h-100">
+                <div class="card p-3 h-100" style="border-radius: 25px;">
+                    <div class="card-body">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">  
+                            <h4>Mise en ligne d'un nouvel examen</h4>
+                            
+                            <form method="POST" class="p-4 my-3 shadow">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="titre" class="form-label">Titre de l'examen</label>
+                                    <input type="text" class="form-control" id="titre" name="title" placeholder="Examen final du cours Machine Learning 2022/2023 ..." required  />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="description" rows="3" name="description"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="questioNumber" class="form-label">Nombre de questions</label>
+                                    <input type="number" class="form-control" id="questioNumber" min="1" name="questionNumber" required  />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="totalMarks" class="form-label">Nombre total des points</label>
+                                    <input type="number" class="form-control" id="totalMarks" min="0" name="totalMarks" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label for="timeLimitMin" class="form-label">Durée des questions (en seconde)</label>
+                                    <input type="number" class="form-control" id="timeLimitMin" value="90" name="timeLimitMin" min="90" />
+                                </div>
+                                <button type="submit" class="btn btn-primary my-3">
+                                    Suivant
+                                </button>
+                            </form>
+
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="my-2 text-center">Informations</h5>
+                                <div class="card p-2 bg-info">
+                                    <div class="card-body">
+                                        <p class="text-white">Sur EXAM'IN ACADEMY, nous vous garantissons des examens en ligne bien surveillés avec des dispostifs et appareils connectés. Toute tentative de triches sera trackée et mise à votre disposition à la fin de l'evaluation d'un candidat.</p>
+                                        <img class="img-fluid rounded" src="{% static 'img/projet.png' %}" alt="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock content %}

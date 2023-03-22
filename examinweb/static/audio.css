@@ -1,0 +1,30 @@
+.pulse {
+    animation: animate 3s linear infinite
+}
+
+/* .pulse i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    position: relative;
+    cursor: pointer
+} */
+
+@keyframes animate {
+    0% {
+        box-shadow: 0 0 0 0 rgb(255, 109, 74, 0.7), 0 0 0 0 rgb(255, 109, 74, 0.7)
+    }
+
+    40% {
+        box-shadow: 0 0 0 15px rgb(255, 109, 74, 0), 0 0 0 0 rgb(255, 109, 74, 0.7)
+    }
+
+    80% {
+        box-shadow: 0 0 0 18px rgb(255, 109, 74, 0), 0 0 0 18px rgb(255, 109, 74, 0)
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgb(255, 109, 74, 0), 0 0 0 20px rgb(255, 109, 74, 0)
+    }
+}

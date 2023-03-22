@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<section class="pt-5" style="background-color: #eee;">
+  <div class="container h-100">
+    <div class="row d-flex justify-content-center">
+      <div class="col-lg-12 col-xl-11">
+        <div class="card text-black p-5" style="border-radius: 25px;">
+          <div class="card-body p-md-3">
+            <div class="row justify-content-center">
+              <div class="col-md-10 col-lg-6 col-xl-5 order-2 order-lg-1">
+
+                <p class="text-center h1 fw-bold mb-4 mx-1 mx-md- mt-3">Inscription</p>
+
+                <ul class="nav nav-tabs nav-justified" id="myTab" role="tablist">
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab"
+                      aria-controls="home" aria-selected="true">Candidat</button>
+                  </li>
+                  <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab"
+                      aria-controls="profile" aria-selected="false">Organisme</button>
+                  </li>
+                </ul>
+                <div class="tab-content" id="myTabContent">
+                  <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+
+                  <!-- Candidat -->
+
+                    <form method="POST" action="{% url 'signup_candidat' %}" class="mt-3" >
+                      {% csrf_token %}
+                      {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                      {% endif %}
+                      <div class="mb-3">
+                        <label for="firstName" class="form-label">Prénom</label>
+                        <input type="text" name="firstName" class="form-control" id="firstName" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="lastName" class="form-label">Nom</label>
+                        <input type="text" name="lastName" class="form-control" id="lastName" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="username" class="form-label">Nom d'utilisateur</label>
+                        <input type="text" name="username" class="form-control" id="username" required>
+                      </div>
+                      <div class="mb-3">
+                        <label for="email" class="form-label">Adresse électronique</label>
+                        <input type="text" name="email" class="form-control" id="email">
+                      </div>
+                      <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" name="password" class="form-control" id="password" required>
+                      </div>
+                      <button type="submit" class="btn btn-primary">Envoyer</button>
+                    </form>
+
+                  </div>
+                  <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+                  
+                  <!-- Organisateur -->
+
+                    <form class="mt-3" method="POST" action="{% url 'signup_organisateur' %}" enctype="multipart/form-data">
+                      {% csrf_token %}
+                      {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-danger">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                      {% endif %}
+                      <div class="mb-3">
+                        <label for="name" class="form-label">Nom de l'organisme</label>
+                        <input type="text" class="form-control" id="name" name="name" required />
+                      </div>
+                      <div class="mb-3">
+                        <label for="logo" class="form-label">Logo de l'organisme</label>
+                        <input type="file" class="form-control" id="logo" name="logo" required />
+                      </div>
+                      <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description"></textarea>
+                      </div>
+                      <hr />
+                      <div class="mb-3">
+                        <label for="username" class="form-label">Nom d'utilisateur de l'administrateur</label>
+                        <input type="text" class="form-control" id="username" name="username" required />
+                      </div>
+                      <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required />
+                      </div>
+
+                      <button type="submit" class="btn btn-primary">Envoyer</button>
+                    </form>
+
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-10 col-lg-6 col-xl-7 d-flex align-items-center order-1 order-lg-2">
+
+                <img src="https://mdbcdn.b-cdn.net/img/Photos/new-templates/bootstrap-registration/draw1.webp"
+                  class="img-fluid" alt="Sample image">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock content %}
+
+
+

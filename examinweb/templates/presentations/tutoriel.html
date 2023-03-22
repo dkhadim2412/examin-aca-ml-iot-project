@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ============================================-->
+<!-- <section> begin ============================-->
+    <section class="pb-11 pt-7 bg-600">
+
+    <div class="container">
+        <div class="row">
+        <div class="col-12">
+            <h6 class="font-sans-serif text-primary fw-bold">Comment utiliser notre système pour passer un examen ou surveiller vos examens ?</h6>
+            <h1 class="mb-6">Système de surveillance d'examen <br />Guide d'utilisation</h1>
+        </div>
+        </div>
+    </div>
+    <!-- end of .container-->
+
+    </section>
+<!-- <section> close ============================-->
+<!-- ============================================-->
+
+<section style="margin-top:-21.5rem">
+
+        <div class="container">
+          <div class="row">
+
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header bg-info">Présentation du système</div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item"><i class="fa fa-desktop"></i> Une plateforme Web</li>
+                            <li class="list-group-item"><i class="fa fa-tasks"></i> Une application mobile</li>
+                            <li class="list-group-item"><i class="fa fa-tv"></i> 1 Ordinateur</li>
+                            <li class="list-group-item"><i class="fa fa-phone"></i> 2 Smartphones</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card my-2 bg-primary">
+                    <div class="card-body">
+                        <h5 class="text-center">Création de compte</h5>
+                        <p>
+                            Pour commencer à utiliser le système, il faut d'abord créer un compte. 
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card my-2 bg-primary">
+                    <div class="card-body">
+                        <h5 class="text-center">Connexion des smartphones</h5>
+                        <p>
+                            Avant de passer un examen, vous devrez configurer l'environnement c'est-a-dire les 2 smartphones.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <img src="{% static 'img/app.png' %}" class="rounded img-fluid" />
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-info">
+                    <div class="card-body">
+                        <p>
+                            EXAM'IN ACADEMY met à votre disposition 2 plateformes (Web et Mobile) pour passer un examen bien surveillé avec des outils IA modernes et fiables.
+
+                        </p>
+                    </div>
+                </div>
+                <div class="card my-2 bg-secondary">
+                    <div class="card-body">
+                        <h4 class="text-white text-center">Traçabilité</h4>
+                        <p class="text-white">
+                            Pour chaque examen, nous permettrons à votre disposition l'ensemble des tentatives ou éléments suspects.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+          </div>
+        </div>
+
+</section>
+
+{% endblock content %}
+

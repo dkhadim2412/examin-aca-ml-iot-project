@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+
+        <div class="row d-flex justify-content-center">
+            <div class="col-12 h-100">
+                <div class="card p-3 h-100" style="border-radius: 25px;">
+                    <div class="card-body">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6">
+                                <div class="row d-flex justify-content-center align-items-center">
+                                    <div class="col-12">
+                                        <div class="card shadow p-4">
+                                            <div class="card-body">
+                                                <small class="text-danger my-2">Attention ! Cette note peut être modifiée avec l'ensemble des analyses faites au moment de passer l'examen. </small>
+                                                <h3 class="text-center">{{passExam.exam.title}}</h3>
+                                                <div class="my-4 text-center">
+                                                   <span class="text-secondary fs-5 p-3 border">{{passExam.score}}/{{passExam.exam.totalMarks}}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="my-2 text-center">Informations</h5>
+                                <div class="card p-2 bg-info">
+                                    <div class="card-body">
+                                        <p class="text-white">Sur EXAM'IN ACADEMY, nous vous garantissons des examens en ligne bien surveillés avec des dispostifs et appareils connectés. Toute tentative de triches sera trackée et mise à votre disposition à la fin de l'evaluation d'un candidat.</p>
+                                        <img class="img-fluid rounded" src="{% static 'img/projet.png' %}" alt="" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}

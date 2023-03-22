@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Streaming de la caméra</title>
+  </head>
+  <body>
+    <h1>Streaming de la caméra en temps réel</h1>
+    <canvas id="canvas" width="640" height="480"></canvas>
+    
+    <script>
+      var ws_scheme = window.location.protocol == "https:" ? "wss" : "ws";
+      var socket = new WebSocket(ws_scheme + '://' + window.location.host + "/ws/camera_stream/");
+      
+      var canvas = document.getElementById('canvas');
+      var context = canvas.getContext('2d');
+      
+      socket.onmessage = function(event) {
+        var imgData = event.data;
+        var image = new Image();
+        image.src = 'data:image/jpeg;base64,' + imgData;
+        
+        image.onload = function() {
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        };
+      };
+    </script>
+  </body>
+</html>

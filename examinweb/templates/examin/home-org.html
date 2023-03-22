@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong> {{request.user.organisateur.name }} !</strong> {{message}}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+            {% endfor %}
+        {% endif %}
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-12 col-xl-11 h-100">
+                <div class="card text-black p-5" style="border-radius: 25px;">
+                    <div class="card-body p-md-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="my-3">
+                                    <span class="h4">Examens mis en ligne</span>
+                                    <div class="float-end">
+                                        <a href="{% url 'new_exam' %}" class="btn btn-primary"><i class="fa fa-plus-square"></i> Nouvel examen</a>
+                                    </div>
+                                </div>
+                                <div class="my-2 table-responsive">
+                                    
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Titre</th>
+                                            <th scope="col">Questions</th>
+                                            <th scope="col">Candidats</th>
+                                            <th scope="col">Date de création</th>
+                                            <th scope="col">Publié</th>
+                                            <th scope="col">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for e in exams %}
+                                    
+                                                <tr>
+                                                    <th scope="row">1</th>
+                                                    <td>{{e.title | truncatewords:5}}</td>
+                                                    <td>{{e.questionNumber}}</td>
+                                                    <td>{{e.getTotalCandidats}}</td>
+                                                    <td>{{e.created}}</td>
+                                                    <td>
+                                                        {% if e.published %}
+
+                                                        <button type="button" class="btn btn-sm btn-warning position-relative">
+                                                            Oui
+                                                            <span class="position-absolute top-0 start-100 translate-middle p-2 bg-success border border-light rounded-circle">
+                                                            </span>
+                                                        </button>
+
+                                                        {% else %}
+
+                                                        <button type="button" class="btn btn-sm btn-secondary position-relative">
+                                                            Non
+                                                            <span class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle">
+                                                            </span>
+                                                        </button>
+                                                            
+                                                        {% endif %}
+                                                        
+                                                    </td>
+                                                    <td>
+                                                        <a href="{% url 'exam_details' e.id %}" class="btn btn-sm btn-primary">
+                                                            <i class="fa fa-eye"></i>
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                    
+                                            {% empty %}
+                                            <div class="container my-auto">
+                                                <div class="card">
+                                                    <div class="card-body">
+                                                        <h5 class="text-success" style="justify-content:center;display: flex; align-items: center;">Aucun examen mis en ligne pour le moment !</h5>
+                                                    </div>
+                                                </div>
+                                            </div>   
+                                            {% endfor %}
+                                            
+                                        </tbody>
+                                    </table>
+
+
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <h5 class="my-2 text-center">Informations</h5>
+                                <div class="card p-2 bg-info">
+                                    <div class="card-body">
+                                        <p class="text-white">Sur EXAM'IN ACADEMY, nous vous garantissons des examens en ligne bien surveillés avec des dispostifs et appareils connectés. Toute tentative de triches sera trackée et mise à votre disposition à la fin de l'evaluation d'un candidat.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock content %}

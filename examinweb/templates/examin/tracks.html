@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="pt-2" style="background-color: #eee;">
+    <div class="container">
+        
+        <div class="row d-flex justify-content-center">
+            <div class="col-md-12 col-xl-11 h-100">
+                <div class="card text-black p-5" style="border-radius: 25px;">
+                    <div class="card-body p-md-3">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8">
+                                <div class="border p-4">
+                                    <span class="fs-3">{{passExam.candidat.user.first_name}} {{passExam.candidat.user.last_name}}</span>
+                                    <img class="float-end img-fluid rounded-circle" width="50px" height="50px" src={{passExam.candidat.photo.url}} />
+                                </div>
+                                <div class="my-4 text-center">
+                                    <span class="text-secondary fs-5 p-3 border">{{passExam.score}}/{{passExam.exam.totalMarks}}</span>
+                                </div>
+                                <hr />
+                                <div class="row mt-2">
+                                    {% for t in tracks %}
+
+                                    <div class="col-md-4">
+                                        <div class="card mb-3">
+                                            <div class="row g-0">
+                                                <div class="col-md-4">
+                                                    {% if t.file %}
+                                                        <a href="{{t.file.url}}"><img src="{{t.file.url}}" class="img-fluid rounded-start" alt="..."></a>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="col-md-8">
+                                                <div class="card-body">
+                                                    <h5 class="card-title">{{t.trackType}}</h5>
+                                                    <p class="card-text">
+                                                        {{t.message}}
+                                                    </p>
+                                                    <p class="card-text"><small class="text-muted">{{t.added}}</small></p>
+                                                </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {% empty %}
+
+                                    <p class="p-2">Aucune tentative de triche signalée par le système !</p>
+
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card bg-primary">
+                                    <div class="card-body">
+                                        <h5 class="my-2 text-center">Informations</h5>
+                                        <p class="p-2">
+                                            Veuillez vérifier la cohérence de la prédiction du système. Notre système favorise les faux positifs au détriment des faux négatifs. 
+                                        </p>
+                                        <ul class="list-group">
+                                            <li class="list-group-item">
+                                               Vérification manuellement
+                                            </li>
+                                            <li class="list-group-item">
+                                                Aidez nous à s'ameliorer
+                                            </li>
+    
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+
