@@ -1,6 +1,6 @@
 # 2023-ml-iot-m2-G4
 
-<img src="https://drive.google.com/uc?export=view&id=10wDrQFzxIA3c_PzS0-cjUwGKSKaHhHt5" width="500px" height="500px" /> 
+<img src="https://drive.google.com/uc?export=view&id=10wDrQFzxIA3c_PzS0-cjUwGKSKaHhHt5" height="500px" /> 
 
 ## Présentation
 
